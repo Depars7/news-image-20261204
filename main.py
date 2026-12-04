@@ -18,8 +18,13 @@ SRC = os.path.join(HERE, "entry.png")
 # produces the identical bytes (verified twice locally, same sha256).
 def main():
     out = os.environ.get("MAKEFUN_OUTPUT_DIR", "out")
+    if not os.path.isfile(SRC):
+        raise SystemExit("error: source image entry.png is missing next to main.py")
     os.makedirs(out, exist_ok=True)
-    shutil.copyfile(SRC, os.path.join(out, "entry.png"))
+    dest = os.path.join(out, "entry.png")
+    shutil.copyfile(SRC, dest)
+    if os.path.getsize(dest) != os.path.getsize(SRC):
+        raise SystemExit("error: copied entry.png size does not match the source")
 
 
 if __name__ == "__main__":
